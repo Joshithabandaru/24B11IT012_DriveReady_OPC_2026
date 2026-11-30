@@ -15,19 +15,19 @@ Also build a small RAG system over a PDF.
   per question and prints the pass rate (target: 80% or more).
 
 ```bash
-pip install langchain langchain-groq langgraph chromadb pydantic
-export GROQ_API_KEY="your_key"
+pip install langchain langchain-groq langchain-google-genai langgraph chromadb pydantic
+export GOOGLE_API_KEY="your_gemini_key"   # or GROQ_API_KEY="your_groq_key" (Groq is used first if set)
 python task.py
 ```
 
 ## Part 2 - `rag_pdf.py` (RAG over `The_Little_Lantern.pdf`)
 Pipeline: read PDF (OCR fallback for scanned pages) -> chunk (500 characters, 100 overlap) ->
 embed with `all-MiniLM-L6-v2` (384 dimensions) -> FAISS index -> retrieve top 3 chunks ->
-a Groq model answers **only** from that context, or says "The answer is not available in the PDF."
+a model (Groq or Gemini) answers **only** from that context, or says "The answer is not available in the PDF."
 
 ```bash
-pip install pymupdf sentence-transformers faiss-cpu numpy groq
-export GROQ_API_KEY="your_key"
+pip install pymupdf sentence-transformers faiss-cpu numpy openai
+export GOOGLE_API_KEY="your_gemini_key"   # or GROQ_API_KEY="your_groq_key" (Groq is used first if set)
 python rag_pdf.py
 ```
 

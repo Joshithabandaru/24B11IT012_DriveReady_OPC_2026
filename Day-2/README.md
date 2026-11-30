@@ -17,7 +17,7 @@ its menu, remembers the customer and does not crash.
 ## Run
 ```bash
 pip install openai
-export GROQ_API_KEY="your_key"
+export GOOGLE_API_KEY="your_gemini_key"   # or GROQ_API_KEY="your_groq_key" (Groq is used first if set)
 python task.py
 ```
 

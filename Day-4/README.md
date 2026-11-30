@@ -18,8 +18,8 @@ Upgrade the Sweet Crumbs chatbot into an agent that **looks things up and saves 
 
 ## Run
 ```bash
-pip install langchain langchain-groq pydantic
-export GROQ_API_KEY="your_key"
+pip install langchain langchain-groq langchain-google-genai pydantic
+export GOOGLE_API_KEY="your_gemini_key"   # or GROQ_API_KEY="your_groq_key" (Groq is used first if set)
 python task.py
 ```
 Optional Google Sheets: `pip install gspread`, create a service account, share nothing publicly,

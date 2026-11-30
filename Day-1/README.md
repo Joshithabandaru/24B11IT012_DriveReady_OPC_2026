@@ -1,7 +1,7 @@
 # Day 1 - How LLMs work and your first API call
 
 ## Task
-Make a first API call to an LLM through Groq and explore how it behaves, using the
+Make a first API call to an LLM (Groq or Google Gemini) and explore how it behaves, using the
 Sweet Crumbs Home Bakery case study.
 
 ## What `task.py` does
@@ -14,8 +14,8 @@ Sweet Crumbs Home Bakery case study.
 
 ## Run
 ```bash
-pip install langchain-groq
-export GROQ_API_KEY="your_key"
+pip install langchain-groq langchain-google-genai
+export GOOGLE_API_KEY="your_gemini_key"   # or GROQ_API_KEY="your_groq_key" (Groq is used first if set)
 python task.py
 ```
 

@@ -1,28 +1,48 @@
 """Day 5 - RAG over a PDF (The Little Lantern).
 
 Pipeline: read PDF -> chunk (size 500, overlap 100) -> embed (all-MiniLM-L6-v2)
--> FAISS index -> retrieve top-k -> Groq model answers ONLY from the context.
+-> FAISS index -> retrieve top-k -> an LLM (Groq or Gemini) answers ONLY from the context.
 
 Setup:
-    pip install pymupdf sentence-transformers faiss-cpu numpy groq
+    pip install pymupdf sentence-transformers faiss-cpu numpy openai
     (scanned PDFs also need: pip install pytesseract pillow  + the Tesseract program)
-    export GROQ_API_KEY="your_key"
+    Set ONE key (Windows: use `set` instead of `export`):
+        export GOOGLE_API_KEY="your_gemini_key"   (free: aistudio.google.com/apikey)
+        export GROQ_API_KEY="your_groq_key"       (used first if both are set)
 Run:
     python rag_pdf.py                         # uses The_Little_Lantern.pdf
     python rag_pdf.py other.pdf
 """
 import io
 import os
+
+try:  # optional: load keys from a local .env file (never commit it)
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except ImportError:
+    pass
 import sys
 
 import faiss
 import fitz  # PyMuPDF
 import numpy as np
-from groq import Groq
+from openai import OpenAI
 from sentence_transformers import SentenceTransformer
 
-if "GROQ_API_KEY" not in os.environ:
-    raise SystemExit("Set the GROQ_API_KEY environment variable first.")
+
+
+def make_client():
+    """Groq if GROQ_API_KEY is set, otherwise Google Gemini (GOOGLE_API_KEY or GEMINI_API_KEY)."""
+    if os.environ.get("GROQ_API_KEY"):
+        return (OpenAI(api_key=os.environ["GROQ_API_KEY"], base_url="https://api.groq.com/openai/v1"),
+                "openai/gpt-oss-20b")
+    key = os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
+    if key:
+        return (OpenAI(api_key=key, base_url="https://generativelanguage.googleapis.com/v1beta/openai/"),
+                "gemini-flash-latest")
+    raise SystemExit("Set GROQ_API_KEY or GOOGLE_API_KEY (Gemini) first.")
+
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PDF_PATH = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "The_Little_Lantern.pdf")
@@ -76,7 +96,7 @@ index = faiss.IndexFlatIP(embeddings.shape[1])  # inner product = cosine on norm
 index.add(embeddings)
 print("Vector dimensions:", embeddings.shape[1], "| Vectors stored:", index.ntotal)
 
-client = Groq(api_key=os.environ["GROQ_API_KEY"])
+client, MODEL = make_client()
 
 
 def retrieve_context(question: str, top_k: int = 3) -> str:
@@ -88,7 +108,7 @@ def retrieve_context(question: str, top_k: int = 3) -> str:
 def ask_pdf(question: str) -> str:
     context = retrieve_context(question)
     response = client.chat.completions.create(
-        model="openai/gpt-oss-20b",
+        model=MODEL,
         temperature=0,
         max_tokens=500,
         messages=[

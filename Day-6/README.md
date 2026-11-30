@@ -24,8 +24,8 @@ Decision diamond: *what does the customer want?* (order, faq or other)
   hard-to-sort messages from `test.csv` ("can you make 2 cakes by tomorrow?", "hi", Telugu-English mix).
 
 ```bash
-pip install langchain langchain-groq langgraph chromadb pydantic
-export GROQ_API_KEY="your_key"
+pip install langchain langchain-groq langchain-google-genai langgraph chromadb pydantic
+export GOOGLE_API_KEY="your_gemini_key"   # or GROQ_API_KEY="your_groq_key" (Groq is used first if set)
 python task.py
 ```
 
@@ -34,7 +34,7 @@ python task.py
 `ToolNode` runs it and `tools_condition` picks the next edge.
 
 ```bash
-pip install langgraph langchain langchain-groq langchain-community wikipedia
+pip install langgraph langchain langchain-groq langchain-google-genai langchain-community wikipedia
 python chatbot_with_tools.py
 ```
 

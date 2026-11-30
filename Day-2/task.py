@@ -5,20 +5,38 @@ function, hand-made memory with trimming, error handling, and JSON order extract
 
 Setup:
     pip install openai
-    export GROQ_API_KEY="your_key"
+    Set ONE key (Windows: use `set` instead of `export`):
+        export GOOGLE_API_KEY="your_gemini_key"   (free: aistudio.google.com/apikey)
+        export GROQ_API_KEY="your_groq_key"       (used first if both are set)
 """
 import functools
 import json
 import os
 
+try:  # optional: load keys from a local .env file (never commit it)
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except ImportError:
+    pass
+
 from openai import APIConnectionError, OpenAI, RateLimitError
 
-client = OpenAI(
-    api_key=os.environ["GROQ_API_KEY"],
-    base_url="https://api.groq.com/openai/v1",
-)
 
-MODEL = "openai/gpt-oss-120b"
+def make_client():
+    """Groq if GROQ_API_KEY is set, otherwise Google Gemini (GOOGLE_API_KEY or GEMINI_API_KEY)."""
+    if os.environ.get("GROQ_API_KEY"):
+        return (OpenAI(api_key=os.environ["GROQ_API_KEY"], base_url="https://api.groq.com/openai/v1"),
+                "openai/gpt-oss-20b")
+    key = os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
+    if key:
+        return (OpenAI(api_key=key, base_url="https://generativelanguage.googleapis.com/v1beta/openai/"),
+                "gemini-flash-latest")
+    raise SystemExit("Set GROQ_API_KEY or GOOGLE_API_KEY (Gemini) first.")
+
+
+client, MODEL = make_client()
+
 MAX_TURNS = 8  # keep only the most recent messages (plus the system prompt)
 
 # Dict: the menu (key -> value)

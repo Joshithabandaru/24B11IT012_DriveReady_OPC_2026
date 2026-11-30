@@ -4,7 +4,7 @@
 Rebuild the Sweet Crumbs assistant with LangChain, give it memory, and test it with a CSV file.
 
 ## What `task.py` does
-1. **LangChain chain**: `ChatPromptTemplate | ChatGroq | StrOutputParser`.
+1. **LangChain chain**: `ChatPromptTemplate | llm | StrOutputParser` (llm = Groq or Gemini via `make_llm`).
 2. **Memory**: `MessagesPlaceholder("history")` plus an `ask()` function that stores each turn.
 3. **Tests**: `run_tests()` reads `test.csv` (`question`, `must_include`), checks each answer
    and prints a pass rate.
@@ -14,7 +14,7 @@ Rebuild the Sweet Crumbs assistant with LangChain, give it memory, and test it w
 ## Run
 ```bash
 pip install langchain langchain-groq
-export GROQ_API_KEY="your_key"
+export GOOGLE_API_KEY="your_gemini_key"   # or GROQ_API_KEY="your_groq_key" (Groq is used first if set)
 python task.py
 ```
 
