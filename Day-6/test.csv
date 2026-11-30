@@ -1,0 +1,12 @@
+message,expected_intent
+Do you deliver to my area?,faq
+Is the dry fruit cake nut-free?,faq
+I want to know if you can make 2 cakes by tomorrow,faq
+Book 2 eggless dry fruit cakes for 24 Dec. I am Ravi,order
+Good morning!,greeting
+hi,greeting
+Can I pay by UPI?,faq
+naaku 3 packs Osmania biscuits kavali tomorrow,order
+Who won the cricket match yesterday?,other
+My haleem was cold and the order was late,complaint
+Wrong cake delivered yesterday!,complaint
