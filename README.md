@@ -10,5 +10,6 @@ Aditya University. Case study: Sweet Crumbs Home Bakery.
 | [Day-3](Day-3) | Your first agent: LangChain and testing |
 | [Day-4](Day-4) | Tools, structured output and Google Sheets |
 | [Day-5](Day-5) | Memory and RAG |
+| [Day-6](Day-6) | Workflows, planning and LangGraph |
 
 API key: set `GROQ_API_KEY` as an environment variable. Never commit it.

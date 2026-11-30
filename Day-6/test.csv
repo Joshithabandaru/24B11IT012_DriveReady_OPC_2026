@@ -1,0 +1,10 @@
+message,expected_intent
+Do you deliver to my area?,faq
+Is the plum cake nut-free?,faq
+I want to know if you can make 2 cakes by tomorrow,faq
+Book 2 eggless plum cakes for 24 Dec. I am Ravi,order
+Good morning!,other
+hi,other
+Can I pay by UPI?,faq
+naaku 3 cupcakes kavali tomorrow,order
+Who won the cricket match yesterday?,other
