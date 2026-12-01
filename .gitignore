@@ -1,11 +1,13 @@
 .env
 .venv/
 venv/
+agenticai/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 orders.csv
 graph.png
+data/chroma/
 *service*account*.json
 credentials*.json
-complaints.csv
+credentials.json
