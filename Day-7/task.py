@@ -1,6 +1,6 @@
 """Day 7 - VS Code, hand-offs and owner approval.
 
-Sweet Crumbs as two parts with the owner's approval in between:
+Pista House as two parts with the owner's approval in between:
     START -> sales -> owner_approval (interrupt) --yes--> operations -> END
                                                   --no---> decline    -> END
 Nothing is saved until the owner says yes: there is no path to save_order except through approval.
@@ -54,7 +54,8 @@ def make_llm(temperature: float = 0.2, model_groq: str = "openai/gpt-oss-20b"):
     raise SystemExit("Set GROQ_API_KEY or GOOGLE_API_KEY (Gemini) in your .env file first.")
 
 
-MENU = {"plum cake": 500, "chocolate cake": 650, "cupcake": 80}
+MENU = {"dry fruit cake": 500, "chocolate cake": 650, "osmania biscuits": 80,
+        "haleem": 250, "double ka meetha": 180}
 FIELDS = ["name", "item", "qty", "date", "eggless", "total"]
 
 
@@ -78,15 +79,16 @@ def count_orders(path: str = ORDERS_PATH) -> int:
 
 # ---------- the hand-off: a checked, fixed shape ----------
 class Order(BaseModel):
-    """A cake order taken from a customer's message."""
+    """An order taken from a customer's message."""
     name: str = Field(description="Customer's first name")
-    item: Literal["plum cake", "chocolate cake", "cupcake"] = Field(description="Menu item")
+    item: Literal["dry fruit cake", "chocolate cake", "osmania biscuits", "haleem", "double ka meetha"] = Field(
+        description="Menu item")
     qty: int = Field(description="How many", ge=1)
     date: str = Field(description="Pickup date as the customer said it")
-    eggless: bool = Field(description="True if the customer asked for eggless")
+    eggless: bool = Field(description="True if the customer asked for eggless (cakes only)")
 
 
-class BakeryState(TypedDict, total=False):
+class ShopState(TypedDict, total=False):
     message: str
     order: dict
     approved: bool
@@ -94,31 +96,31 @@ class BakeryState(TypedDict, total=False):
 
 
 # ---------- nodes ----------
-def sales(state: BakeryState) -> dict:
+def sales(state: ShopState) -> dict:
     """Sales & Support: prepare a checked draft order (Pydantic rejects bad data here)."""
     order = get_extractor().invoke(state["message"])
     return {"order": {**order.model_dump(), "total": MENU[order.item] * order.qty}}
 
 
-def owner_approval(state: BakeryState) -> dict:
+def owner_approval(state: ShopState) -> dict:
     """Pause and ask the owner. Keep code BEFORE interrupt() safe to repeat: on resume this
     node runs again from its first line, so never save or send anything above it."""
     decision = interrupt({"question": "Approve this order?", "order": state["order"]})
     return {"approved": str(decision).strip().lower() in ("yes", "y")}
 
 
-def operations(state: BakeryState) -> dict:
+def operations(state: ShopState) -> dict:
     """Operations: save only after a yes."""
     o = state["order"]
     save_order(o)
     return {"reply": f"Confirmed, {o['name']}! {o['qty']} x {o['item']} for {o['date']}, Rs {o['total']}."}
 
 
-def decline(state: BakeryState) -> dict:
+def decline(state: ShopState) -> dict:
     return {"reply": "Sorry, we can't confirm this order right now. The owner will contact you shortly."}
 
 
-def after_approval(state: BakeryState) -> str:
+def after_approval(state: ShopState) -> str:
     return "operations" if state["approved"] else "decline"
 
 
@@ -133,7 +135,7 @@ def get_extractor():
     return _extractor
 
 
-builder = StateGraph(BakeryState)
+builder = StateGraph(ShopState)
 builder.add_node("sales", sales)
 builder.add_node("owner_approval", owner_approval)
 builder.add_node("operations", operations)
@@ -180,7 +182,7 @@ def run_checks() -> None:
         raise AssertionError("The owner should not be asked about an invalid order")
 
     cases = [
-        ("I'm Ravi, 2 eggless plum cakes for 24 Dec", owner("yes"), +1, "approved order is saved"),
+        ("I'm Ravi, 2 eggless dry fruit cakes for 24 Dec", owner("yes"), +1, "approved order is saved"),
         ("I'm Sravani, 1 chocolate cake for 25 Dec", owner("no"), 0, "rejected order is NOT saved"),
         ("3 donuts for Friday", never_asked, 0, "invalid item stopped before the owner is asked"),
     ]
