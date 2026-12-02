@@ -11,3 +11,5 @@ data/chroma/
 *service*account*.json
 credentials*.json
 credentials.json
+team.log
+data/
