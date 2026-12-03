@@ -31,6 +31,8 @@ _Filled in from my own runs (see each day's README for the full tables)._
 
 | Day | Test | Result |
 |-----|------|--------|
+| Day-1 | `python Day-1/task.py` (five experiments: system prompt, temperature, hallucination, no memory, injection guard) | _fill in_ |
+| Day-2 | `python Day-2/task.py` (price check, intent classifier, JSON order extraction) | _fill in_ |
 | Day-3 | `test.csv` pass rate | _fill in_ |
 | Day-4 | Edge cases (donut, missing date, 0 packs of Osmania biscuits) | _fill in_ |
 | Day-5 | `test.csv` pass rate (target 80% or more) | _fill in_ |
