@@ -23,6 +23,7 @@ key learnings and my results).
 | [Day-6](Day-6) | Workflows, planning and LangGraph | Router: greeting (no LLM), order + `review_order`, faq, complaint, other; LangGraph chatbot with a Wikipedia tool | Workflow = I fix the path; state is one shared dict; conditional edges pick the next node |
 | [Day-7](Day-7) | VS Code, hand-offs and owner approval | Sales -> owner approval (`interrupt`) -> Operations graph; yes/no/donut checks | Validated hand-offs; nothing is saved until the owner says yes; keep secrets out of Git |
 | [Day-8](Day-8) | An AI workforce with a supervisor | Pista House team: Marketing, Sales & Support, Operations; supervisor with code rules + model; owner approval (`interrupt`); recursion limit; `team.log` | One writer per state key; code rules first, model for judgement; a human approves before an order is saved |
+| [Day-9](Day-9) | Capstone: your team meets the real world | Telegram bot with owner Approve / Decline buttons, Google Sheets orders (CSV backup), Gmail invoice copy, `/menu` | The team is the brain; adapters connect it to the world; secrets stay in `.env`; keep a backup path |
 
 ## Results
 
@@ -36,6 +37,7 @@ _Filled in from my own runs (see each day's README for the full tables)._
 | Day-6 | Routing tests (`run_route_tests`) | _fill in_ |
 | Day-7 | `python Day-7/task.py --checks` (yes saves, no does not, donut stopped) | _fill in_ |
 | Day-8 | Five sign-off tests (`python Day-8/run_tests.py`) | _fill in_ |
+| Day-9 | Five two-phone sign-off tests (see `Day-9/README.md`) | _fill in_ |
 
 ## How to run
 
@@ -82,6 +84,7 @@ file or the environment and are never committed (see `.env.example`).
 ├── Day-6/  task.py  chatbot_with_tools.py  README.md  test.csv
 ├── Day-7/  task.py  README.md
 ├── Day-8/  tools.py  agents.py  team.py  app.py  run_tests.py  README.md  requirements.txt
+├── Day-9/  tools.py  agents.py  team.py  bot.py  README.md  requirements.txt  .env.example
 ├── requirements.txt
 ├── .env.example
 └── README.md
